@@ -5,6 +5,8 @@ export default interface IButton {
   /** Renders a router link styled as a button. Use it for navigation, a real button for actions. */
   to?: string
   disabled?: boolean
+  /** makes a toggle button: tells assistive technology whether it is on */
+  'aria-pressed'?: boolean
   loading?: boolean
   fullWidth?: boolean
   variant?: 'primary' | 'secondary' | 'danger' | 'ghost'

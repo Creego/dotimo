@@ -157,6 +157,13 @@ export const facesRay = (turn: number, direction: IVector) => {
   return direction[axis] * inward < 0
 }
 
+/** True if the camera stands on the inner side of the wall, so the wall is drawn */
+export const seesWall = (room: IRoomSize, turn: number, camera: IVector) => {
+  const { axis, inward, at } = wallAt(room, turn)
+
+  return (camera[axis] - at) * inward > 0
+}
+
 /** Point under the pointer on the locked wall, or else on the far wall the ray leaves the room through */
 export const aimAtWall = (room: IRoomSize, origin: IVector, direction: IVector, locked?: number): IWallHit | null => {
   const turns = locked === undefined ? [0, 1, 2, 3].filter((turn) => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { estimate } from './estimate'
-import { aimAtWall, footprint, hang, type IItem, place, snap } from './geometry'
+import { aimAtWall, faceWall, footprint, hang, type IItem, place, seesWall, snap } from './geometry'
 import { loadRoom, roomActions, roomReducer, saveRoom, STORAGE_KEY } from './room'
 
 const room = { width: 2.4, length: 2.6, height: 2.6 }
@@ -62,6 +62,59 @@ describe('geometry', () => {
     expect(snap(room, [], item({ x: 0.95 })).x).toBeCloseTo(1.01)
     expect(snap(room, [], item({ x: 0.8 })).x).toBe(0.8)
     expect(snap(room, [item({ id: 'b' })], item({ x: 0.43 })).x).toBeCloseTo(0.38)
+  })
+})
+
+describe('turning to a wall', () => {
+  it('turns a floor fixture brought close to a wall and leaves it alone elsewhere', () => {
+    expect(faceWall(room, item({ x: -0.8 })).turn).toBe(1)
+    expect(faceWall(room, item({ x: 0.8 })).turn).toBe(3)
+    expect(faceWall(room, item({ z: 0.9 })).turn).toBe(2)
+    expect(faceWall(room, item({ turn: 3 })).turn).toBe(3)
+  })
+
+  it('keeps the current wall in a corner until the other one is clearly closer', () => {
+    expect(faceWall(room, item({ x: -0.82, z: -0.95, turn: 0 })).turn).toBe(0)
+    expect(faceWall(room, item({ x: -0.95, z: -0.75, turn: 0 })).turn).toBe(1)
+  })
+
+  it('turns the shower by the nearest corner', () => {
+    const turn = (x: number, z: number) => {
+      return faceWall(room, item({ type: 'shower', x, z })).turn
+    }
+
+    expect([turn(-0.5, -0.5), turn(-0.5, 0.5), turn(0.5, 0.5), turn(0.5, -0.5)]).toEqual([0, 1, 2, 3])
+  })
+
+  it('does not turn what hangs on a wall or under the ceiling', () => {
+    for (const type of ['mirror', 'door', 'ceilingLamp'] as const) {
+      expect(faceWall(room, item({ type, x: -1.1 })).turn).toBe(0)
+    }
+  })
+})
+
+describe('door', () => {
+  const door = item({ id: 'd', type: 'door', z: -1.26 })
+
+  it('cannot leave its wall', () => {
+    expect(place(room, [], { ...door, z: 0 })).toMatchObject({ z: -1.3 + 0.04 })
+    expect(place(room, [], { ...door, turn: 1, x: 0, z: 0 })).toMatchObject({ x: -1.2 + 0.04, z: 0 })
+  })
+
+  it('stays on the floor when dragged to another wall', () => {
+    expect(hang(room, door, { turn: 1, x: -1.2, y: 1.5, z: 0 }, { along: 0, up: -1 }).y).toBeUndefined()
+  })
+
+  it('is cut out of the wall area', () => {
+    const state = roomReducer(empty(), roomActions.add({ id: 'd', type: 'door' }))
+
+    expect(estimate(state).surfaces[0]!.area).toBeCloseTo(26 - 0.7 * 2.1)
+  })
+
+  it('is seen only while its wall is drawn', () => {
+    const camera = { x: 3, y: 2, z: 0 }
+
+    expect([0, 1, 2, 3].map((turn) => { return seesWall(room, turn, camera) })).toEqual([true, true, true, false])
   })
 })
 
