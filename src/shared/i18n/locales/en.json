@@ -48,7 +48,8 @@
     "lighting": "Lighting",
     "daylight": "Room light",
     "lightingHint": "Turn the room light off to see how the lamps light the room.",
-    "lamp": "Lamp light"
+    "lamp": "Lamp light",
+    "fps": "FPS: {{fps}}"
   },
   "items": {
     "bathtub": "Bathtub",
