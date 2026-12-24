@@ -15,6 +15,7 @@ import {
   itemSize,
   place,
   roomActions,
+  seesWall,
   snap
 } from '@/entities/room'
 
@@ -98,18 +99,15 @@ const Contents = ({ handle }: { handle: React.Ref<ISceneHandle> }) => {
     const { scene, invalidate } = get()
 
     scene.onBeforeRender = (_renderer, _scene, camera) => {
-      // by quarter turn of the item on the wall
-      const seen = [camera.position.z > -length / 2, camera.position.x > -width / 2, camera.position.z < length / 2, camera.position.x < width / 2]
-
       scene.traverse((object) => {
         if (typeof object.userData.wall === 'number') {
-          object.visible = seen[object.userData.wall]!
+          object.visible = seesWall(size, object.userData.wall, camera.position)
         }
       })
     }
 
     invalidate()
-  }, [get, width, length])
+  }, [get, size])
 
   const start = (event: ThreeEvent<PointerEvent>, item: IItem) => {
     // a hidden door must not catch the pointer meant for what is behind it

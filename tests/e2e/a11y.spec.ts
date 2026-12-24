@@ -14,8 +14,14 @@ for (const theme of ['light', 'dark']) {
 
         // a selected item shows all the controls
         if (path === '/') {
-          await page.getByRole('button', { name: 'Bathtub' }).click()
+          await page.getByRole('button', { name: 'Door' }).click()
+          await page.getByRole('button', { name: 'Wall lamp' }).click()
         }
+
+        // a button that has just lost the selection is still fading: measure colors after that
+        await page.evaluate(async () => {
+          await Promise.all(document.getAnimations().map((animation) => { return animation.finished }))
+        })
 
         const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
 

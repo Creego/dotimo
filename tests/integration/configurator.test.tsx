@@ -41,6 +41,31 @@ describe('configurator', () => {
     expect(total()).toBe(empty)
   })
 
+  it('switches a lamp and the room light', async () => {
+    const user = await open()
+    const daylight = screen.getByRole('button', { name: 'Room light' })
+
+    await user.click(daylight)
+    expect(daylight).toHaveAttribute('aria-pressed', 'false')
+
+    await user.click(screen.getByRole('button', { name: 'Wall lamp' }))
+    const lamp = screen.getByRole('button', { name: 'Lamp light' })
+
+    await user.click(lamp)
+    expect(lamp).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('offers no rotation for a door and height only for what hangs', async () => {
+    const user = await open()
+
+    await user.click(screen.getByRole('button', { name: 'Door' }))
+    expect(screen.queryByRole('button', { name: 'Rotate' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Move up' })).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Towel rail' }))
+    expect(screen.getByRole('button', { name: 'Move up' })).toBeInTheDocument()
+  })
+
   it('rejects room sizes outside the limits', async () => {
     const user = await open()
 

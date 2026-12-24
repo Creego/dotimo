@@ -24,6 +24,19 @@ test('starts in Russian', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Конфигуратор ванной' })).toBeVisible()
 })
 
+test('remembers the theme and the language', async ({ page }) => {
+  // the fixture pins English on every load, so a choice made here is what has to survive
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Toggle theme' }).click()
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+
+  await page.getByLabel('Language').selectOption('ru')
+  await expect(page.getByRole('heading', { name: 'Конфигуратор ванной' })).toBeVisible()
+  await expect(page.locator('header').getByText('RU', { exact: true })).toBeVisible()
+})
+
 test('works offline after the first visit (service worker)', async ({ page, context }) => {
   const heading = page.getByRole('heading', { name: 'Bathroom configurator' })
 

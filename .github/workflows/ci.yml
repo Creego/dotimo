@@ -57,7 +57,6 @@ jobs:
 
   test:
     name: Unit and integration
-    if: false # off while the configurator is being built
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -71,7 +70,6 @@ jobs:
 
   e2e:
     name: End to end
-    if: false # off while the configurator is being built
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

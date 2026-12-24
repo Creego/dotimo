@@ -14,7 +14,8 @@ export const Button = ({
   variant = 'primary',
   size = 'medium',
   onClick,
-  children
+  children,
+  'aria-pressed': pressed
 }: IButton) => {
   const className = clsx(
     styles.button,
@@ -39,6 +40,7 @@ export const Button = ({
       type={type}
       disabled={disabled || loading}
       aria-busy={loading}
+      aria-pressed={pressed}
       className={className}
       onClick={onClick}
     >
