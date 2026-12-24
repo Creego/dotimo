@@ -1,0 +1,62 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  &__header {
+    position: sticky;
+    top: 0;
+    z-index: z(header);
+    background: var(--color-surface);
+    border-bottom: rem(1) solid var(--color-border);
+  }
+
+  &__bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: $space-3;
+    width: 100%;
+    max-width: $container-width;
+    min-height: $header-height;
+    margin: 0 auto;
+    padding: $space-2 $space-5;
+  }
+
+  &__sections {
+    display: none;
+
+    @include respond(lg) {
+      display: flex;
+      gap: $space-2;
+    }
+  }
+
+  &__section-link {
+    @include focus-ring;
+
+    padding: $space-2 $space-3;
+    border-radius: $radius-md;
+    color: var(--color-text-muted);
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      background: var(--color-surface-muted);
+      color: var(--color-text);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__main {
+    flex: 1;
+  }
+}

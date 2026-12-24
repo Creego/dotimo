@@ -1,0 +1,34 @@
+.faq {
+  max-width: rem(760);
+  margin: 0 auto;
+  padding: $space-7 $space-5;
+
+  h2 {
+    text-align: center;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    margin-top: $space-5;
+  }
+
+  &__item {
+    @include surface;
+
+    padding: $space-4 $space-5;
+  }
+
+  &__question {
+    @include focus-ring;
+
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  &__answer {
+    margin-top: $space-3;
+    color: var(--color-text-muted);
+  }
+}

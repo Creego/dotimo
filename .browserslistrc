@@ -1,0 +1,5 @@
+# Used by autoprefixer (postcss.config.js) and the build target (vite.config.ts)
+defaults and fully supports es6-module
+last 2 versions
+> 0.5%
+not dead

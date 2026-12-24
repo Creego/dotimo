@@ -1,0 +1,55 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+
+  &__subtitle {
+    margin-top: calc(-1 * #{$space-3});
+    color: var(--color-text-muted);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+    list-style: none;
+  }
+}
+
+.member {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+
+  &__avatar {
+    @include flex-center;
+
+    flex-shrink: 0;
+    width: rem(40);
+    height: rem(40);
+    background: var(--color-surface-muted);
+    border-radius: $radius-full;
+    font-weight: 700;
+  }
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__name {
+    font-weight: 600;
+  }
+
+  &__email {
+    @include truncate;
+
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+
+  &__role {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+}

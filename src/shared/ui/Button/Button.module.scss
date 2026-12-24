@@ -1,0 +1,97 @@
+.button {
+  @include flex-center;
+  @include focus-ring;
+
+  display: inline-flex;
+  gap: $space-2;
+  border: rem(1) solid transparent;
+  border-radius: $radius-md;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color $transition-fast,
+    border-color $transition-fast,
+    opacity $transition-fast;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  &--small {
+    padding: $space-1 $space-3;
+    font-size: 0.875rem;
+  }
+
+  &--medium {
+    padding: $space-2 $space-4;
+    font-size: 1rem;
+  }
+
+  &--large {
+    padding: $space-3 $space-5;
+    font-size: 1.125rem;
+  }
+
+  &--full-width {
+    width: 100%;
+  }
+
+  &--primary {
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+
+    &:hover:not(:disabled) {
+      background: var(--color-primary-hover);
+    }
+
+    &:active:not(:disabled) {
+      background: var(--color-primary-active);
+    }
+  }
+
+  &--secondary {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text);
+
+    &:hover:not(:disabled) {
+      background: var(--color-surface-muted);
+    }
+  }
+
+  &--danger {
+    background: var(--color-danger);
+    color: var(--color-primary-contrast);
+
+    &:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: var(--color-text);
+
+    &:hover:not(:disabled) {
+      background: var(--color-surface-muted);
+    }
+  }
+
+  &__spinner {
+    width: 1em;
+    height: 1em;
+    border: rem(2) solid currentcolor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

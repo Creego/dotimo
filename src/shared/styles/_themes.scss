@@ -1,0 +1,61 @@
+@use 'sass:map';
+
+// Color modes. Components use var(--color-*) only; hex colors live in this file.
+// UI stays neutral so it does not distort material colors in the 3D scene; teal is the only accent.
+$teal: (100: #ccfbf1, 200: #99f6e4, 300: #5eead4, 400: #2dd4bf, 500: #14b8a6, 600: #0d9488, 700: #0f766e, 800: #115e59, 900: #134e4a);
+$gray: (50: #f7f8f8, 100: #eef0f1, 200: #dfe3e5, 300: #c5cbce, 400: #98a1a6, 500: #6b757b, 600: #535c62, 700: #3a4247, 800: #252b2f, 900: #171b1e, 950: #0f1214);
+
+@function teal($step) {
+  @return map.get($teal, $step);
+}
+
+@function gray($step) {
+  @return map.get($gray, $step);
+}
+
+$themes: (
+  light: (
+    bg: gray(50),
+    surface: #fff,
+    surface-muted: gray(100),
+    border: gray(200),
+    text: gray(900),
+    text-muted: gray(600),
+    primary: teal(700),
+    primary-hover: #126a63,
+    primary-active: teal(900),
+    primary-contrast: #fff,
+    danger: #b91c1c,
+    success: #3f6212,
+    warning: #92400e,
+    info: #1d4ed8,
+    focus: teal(700),
+    shadow: rgb(15, 18, 20, 0.08)
+  ),
+  dark: (
+    bg: gray(950),
+    surface: gray(900),
+    surface-muted: gray(800),
+    border: gray(700),
+    text: #e8ebec,
+    text-muted: gray(400),
+    primary: teal(400),
+    primary-hover: teal(300),
+    primary-active: teal(200),
+    primary-contrast: gray(950),
+    danger: #f87171,
+    success: #a3e635,
+    warning: #fbbf24,
+    info: #93c5fd,
+    focus: teal(300),
+    shadow: rgb(0, 0, 0, 0.4)
+  )
+);
+
+@mixin theme-vars($name) {
+  color-scheme: $name;
+
+  @each $token, $value in map.get($themes, $name) {
+    --color-#{$token}: #{$value};
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests", ":semanticCommitTypeAll(chore)"],
+  "schedule": ["before 6am on monday"],
+  "minimumReleaseAge": "3 days",
+  "lockFileMaintenance": { "enabled": true, "automerge": true },
+  "packageRules": [
+    {
+      "description": "Lint, format and commit tooling in one PR",
+      "groupName": "lint tooling",
+      "matchPackageNames": [
+        "/^eslint/",
+        "/^@eslint/",
+        "/^typescript-eslint/",
+        "/^stylelint/",
+        "prettier",
+        "/^@commitlint/",
+        "husky",
+        "lint-staged",
+        "steiger",
+        "/^@feature-sliced/",
+        "/^eslint-plugin-/"
+      ]
+    },
+    {
+      "description": "Test tooling in one PR",
+      "groupName": "test tooling",
+      "matchPackageNames": [
+        "vitest",
+        "/^@vitest/",
+        "/^@testing-library/",
+        "happy-dom",
+        "@playwright/test",
+        "@axe-core/playwright"
+      ]
+    },
+    {
+      "description": "React ecosystem together",
+      "groupName": "react",
+      "matchPackageNames": [
+        "react",
+        "react-dom",
+        "/^@types\\/react/",
+        "react-router",
+        "@reduxjs/toolkit",
+        "react-redux",
+        "i18next",
+        "react-i18next",
+        "@vitejs/plugin-react"
+      ]
+    },
+    {
+      "description": "Minor and patch devDependencies: automerge after CI passes",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "Node is pinned in .nvmrc and engines: never automerge, majors only on LTS",
+      "matchPackageNames": ["node"],
+      "matchManagers": ["nvm", "npm", "dockerfile"],
+      "automerge": false,
+      "allowedVersions": "/^(?:\\d*[02468])\\./"
+    }
+  ]
+}

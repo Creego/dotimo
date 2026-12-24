@@ -1,0 +1,45 @@
+# Project rules. Registry packs (p/typescript, p/owasp-top-ten) are added in the `yarn semgrep` script.
+rules:
+  - id: react-dangerously-set-inner-html
+    languages: [typescript]
+    pattern: <$EL dangerouslySetInnerHTML={...} />
+    message: dangerouslySetInnerHTML renders raw HTML and is an XSS risk. Render text, or sanitize the value first.
+    severity: ERROR
+
+  - id: dom-inner-html
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: $EL.innerHTML = $VALUE
+      - pattern: $EL.outerHTML = $VALUE
+      - pattern: $EL.insertAdjacentHTML(...)
+    message: Writing HTML strings into the DOM is an XSS risk. Use textContent or JSX text.
+    severity: ERROR
+
+  - id: no-eval
+    languages: [typescript, javascript]
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+    message: eval and new Function execute arbitrary code.
+    severity: ERROR
+
+  - id: token-in-web-storage
+    languages: [typescript, javascript]
+    patterns:
+      - pattern-either:
+          - pattern: localStorage.setItem($KEY, ...)
+          - pattern: sessionStorage.setItem($KEY, ...)
+      - metavariable-regex:
+          metavariable: $KEY
+          regex: (?i).*(token|jwt|password|secret).*
+    message: Tokens and passwords must not live in web storage (readable by any XSS). Use an httpOnly cookie.
+    severity: ERROR
+
+  - id: open-redirect
+    languages: [typescript]
+    pattern-either:
+      - pattern: window.location.href = $URL
+      - pattern: window.location.assign($URL)
+      - pattern: navigate($SP.get(...))
+    message: Redirect targets must be validated. Use safeRedirect() from shared/lib.
+    severity: WARNING

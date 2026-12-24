@@ -1,0 +1,101 @@
+{
+  "name": "dotimo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": "^26.13.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.app.json && vite build",
+    "preview": "vite preview",
+    "analyze": "ANALYZE=true vite build",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "lint": "eslint . --fix",
+    "lint:style": "stylelint \"src/**/*.{css,scss}\" --fix",
+    "lint:fsd": "steiger ./src",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "semgrep": "semgrep scan --config semgrep.yml --config p/typescript --config p/owasp-top-ten --error --metrics off src",
+    "audit": "pnpm audit --prod --audit-level moderate",
+    "pwa:icons": "pwa-assets-generator",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@reduxjs/toolkit": "^2.9.0",
+    "@sentry/react": "^11.10.0",
+    "axios": "^1.21.0",
+    "clsx": "^2.1.1",
+    "i18next": "^27.2.15",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-i18next": "^16.2.0",
+    "react-redux": "^9.2.0",
+    "react-router": "^7.9.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@feature-sliced/steiger-plugin": "^0.8.2",
+    "@playwright/test": "^1.64.1",
+    "@sentry/vite-plugin": "^11.10.0",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.8",
+    "@types/node": "^25.0.3",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vite-pwa/assets-generator": "^2.0.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "@vitest/coverage-v8": "^5.1.0",
+    "autoprefixer": "^10.6.2",
+    "browserslist": "^4.29.5",
+    "browserslist-to-esbuild": "^2.1.1",
+    "eslint": "^10.0.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-i18next": "^6.1.3",
+    "eslint-plugin-perfectionist": "^5.13.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "globals": "^17.14.0",
+    "happy-dom": "^21.0.4",
+    "husky": "^9.1.7",
+    "jiti": "^2.7.0",
+    "lint-staged": "^17.6.0",
+    "postcss": "^8.5.32",
+    "prettier": "^3.9.10",
+    "rollup-plugin-visualizer": "^7.1.1",
+    "sass": "^1.83.4",
+    "steiger": "^0.9.0",
+    "stylelint": "^17.0.0",
+    "stylelint-config-standard-scss": "^17.0.0",
+    "stylelint-order": "^7.0.1",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.72.1",
+    "vite": "^7.3.1",
+    "vite-plugin-checker": "^0.14.5",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.0"
+  },
+  "packageManager": "pnpm@12.16.1",
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix"
+    ],
+    "*.{css,scss}": [
+      "stylelint --fix"
+    ],
+    "*.{json,yml,yaml,md}": [
+      "prettier --write"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  // Use the project's TypeScript (the one CI uses), not the one bundled with VS Code
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.preferences.importModuleSpecifier": "non-relative",
+
+  // Format with Prettier (.prettierrc.json), then let ESLint and Stylelint fix what they can
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.fixAll.stylelint": "explicit"
+  },
+
+  // Stylelint owns CSS/SCSS rules, the built-in validator would only duplicate and contradict it
+  "css.validate": false,
+  "scss.validate": false,
+  "less.validate": false,
+  "stylelint.validate": ["css", "scss"],
+
+  // i18next texts: show translations next to keys (extension lokalise.i18n-ally)
+  "i18n-ally.localesPaths": ["src/shared/i18n/locales"],
+  "i18n-ally.keystyle": "nested",
+  "i18n-ally.sourceLanguage": "en",
+  "i18n-ally.displayLanguage": "ru",
+  "i18n-ally.enabledFrameworks": ["react", "react-i18next"],
+
+  // Keep generated files out of search and the explorer noise
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/coverage": true,
+    "**/stats": true,
+    "**/playwright-report": true,
+    "**/pnpm-lock.yaml": true
+  },
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/dist/**": true
+  },
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true
+}
