@@ -12,6 +12,34 @@
     }
   }
 
+  &__box {
+    display: grid;
+  }
+
+  // the short name is what is seen, the transparent native select on top of it takes the clicks
+  &__compact {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: rem(36);
+    height: rem(36);
+    border-radius: $radius-md;
+    font-weight: 500;
+
+    &:has(:focus-visible) {
+      outline: rem(2) solid currentcolor;
+    }
+  }
+
+  &__native {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
   &__control {
     @include focus-ring;
 

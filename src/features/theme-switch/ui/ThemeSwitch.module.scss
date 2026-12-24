@@ -1,0 +1,38 @@
+.theme-toggle {
+  @include focus-ring;
+
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: rem(36);
+  height: rem(36);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: $radius-md;
+  color: inherit;
+  cursor: pointer;
+
+  &__icon {
+    width: rem(20);
+    height: rem(20);
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &__icon--sun {
+    display: none;
+  }
+}
+
+// CSS picks the icon from <html data-theme>, so the server never has to know the resolved theme.
+:global([data-theme='dark']) .theme-toggle__icon--sun {
+  display: block;
+}
+
+:global([data-theme='dark']) .theme-toggle__icon--moon {
+  display: none;
+}

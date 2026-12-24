@@ -1,214 +1,83 @@
 {
-  "common": {
-    "save": "Save changes",
-    "cancel": "Cancel",
-    "loading": "Loading…"
-  },
-  "nav": {
-    "dashboard": "Dashboard",
-    "projects": "Projects",
-    "team": "Team",
-    "reports": "Reports",
-    "settings": "Settings",
-    "main": "Main navigation",
-    "menu": "Menu"
-  },
-  "user": {
-    "menu": "User menu",
-    "logout": "Log out"
-  },
-  "footer": {
-    "rights": "All rights reserved."
-  },
   "theme": {
     "label": "Theme",
-    "light": "Light",
-    "dark": "Dark",
-    "auto": "System"
+    "toggle": "Toggle theme"
   },
   "language": {
     "label": "Language"
-  },
-  "auth": {
-    "email": "Email",
-    "password": "Password",
-    "confirmPassword": "Confirm password",
-    "name": "Name",
-    "required": "This field is required",
-    "invalidEmail": "Enter a valid email",
-    "passwordShort": "At least 8 characters",
-    "passwordMismatch": "Passwords do not match",
-    "login": {
-      "title": "Welcome back",
-      "subtitle": "Log in to your account",
-      "submit": "Log in",
-      "forgot": "Forgot password?",
-      "noAccount": "No account yet?",
-      "register": "Sign up"
-    },
-    "register": {
-      "title": "Create an account",
-      "subtitle": "It takes less than a minute",
-      "submit": "Sign up",
-      "haveAccount": "Already registered?",
-      "login": "Log in"
-    },
-    "forgot": {
-      "title": "Forgot your password?",
-      "subtitle": "We will email you a reset link",
-      "submit": "Send link",
-      "sent": "If this email exists, a link is on its way.",
-      "back": "Back to log in"
-    },
-    "reset": {
-      "title": "Set a new password",
-      "subtitle": "Choose a strong password",
-      "submit": "Save password",
-      "done": "Password updated. You can log in now."
-    }
   },
   "notFound": {
     "code": "404",
     "title": "Page not found",
     "text": "The page you are looking for does not exist or was moved.",
-    "home": "Go to dashboard"
+    "home": "Back to the configurator"
   },
-  "dashboard": {
-    "title": "Dashboard",
-    "welcome": "Welcome back, {{name}}",
-    "stats": {
-      "revenue": "Revenue",
-      "users": "Active users",
-      "orders": "Orders",
-      "conversion": "Conversion"
-    },
-    "activity": "Recent activity"
+  "configurator": {
+    "title": "Bathroom configurator",
+    "description": "Plan a bathroom in 3D: room size, fixtures, finishes and a cost estimate.",
+    "view": "3D view of the room",
+    "room": "Room",
+    "width": "Width, m",
+    "length": "Length, m",
+    "height": "Height, m",
+    "range": "From {{min}} to {{max}}",
+    "apply": "Apply",
+    "wall": "Walls",
+    "floor": "Floor",
+    "add": "Add",
+    "items": "In the room",
+    "empty": "Nothing yet. Add a fixture above, then drag it in the scene.",
+    "size": "Size, cm",
+    "body": "Body color",
+    "front": "Front color",
+    "moveLeft": "Move left",
+    "moveRight": "Move right",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "moveBack": "Move to the back",
+    "moveFront": "Move to the front",
+    "rotate": "Rotate",
+    "remove": "Remove",
+    "snapshot": "Save picture",
+    "estimate": "Estimate",
+    "area": "{{area}} m²",
+    "total": "Total",
+    "demoPrices": "Demo prices, not an offer.",
+    "reset": "Start over",
+    "noSpace": "It does not fit. Free some space first.",
+    "lighting": "Lighting",
+    "daylight": "Room light",
+    "lightingHint": "Turn the room light off to see how the lamps light the room.",
+    "lamp": "Lamp light"
   },
-  "projects": {
-    "title": "Projects",
-    "subtitle": "Everything your team is working on",
-    "status": {
-      "active": "Active",
-      "review": "In review",
-      "done": "Done"
-    },
-    "due": "Due {{date}}"
+  "items": {
+    "bathtub": "Bathtub",
+    "shower": "Shower",
+    "toilet": "Toilet",
+    "vanity": "Vanity",
+    "mirror": "Mirror",
+    "cabinet": "Tall cabinet",
+    "towelRail": "Towel rail",
+    "washer": "Washing machine",
+    "ceilingLamp": "Ceiling lamp",
+    "wallLamp": "Wall lamp",
+    "door": "Door"
   },
-  "team": {
-    "title": "Team",
-    "subtitle": "People with access to this workspace",
-    "role": {
-      "owner": "Owner",
-      "admin": "Admin",
-      "member": "Member"
-    }
+  "paints": {
+    "white": "White",
+    "sand": "Sand",
+    "graphite": "Graphite",
+    "oak": "Oak",
+    "walnut": "Walnut",
+    "teal": "Teal"
   },
-  "reports": {
-    "title": "Reports",
-    "subtitle": "Monthly summary",
-    "month": "Month",
-    "revenue": "Revenue",
-    "orders": "Orders",
-    "growth": "Growth"
-  },
-  "settings": {
-    "title": "Settings",
-    "profile": "Profile",
-    "preferences": "Preferences",
-    "saved": "Changes saved"
-  },
-  "landing": {
-    "metaTitle": "Build on a solid foundation",
-    "metaDescription": "A fast, secure and accessible web app starter with dashboard, themes, two languages and offline support.",
-    "nav": {
-      "features": "Features",
-      "steps": "How it works",
-      "faq": "FAQ",
-      "login": "Log in",
-      "signup": "Get started",
-      "dashboard": "Open dashboard",
-      "sections": "Page sections"
-    },
-    "hero": {
-      "badge": "Open template",
-      "title": "Everything you need to ship a web app",
-      "subtitle": "Start from a fast, secure and accessible foundation. Sign up, look around the dashboard and make it yours.",
-      "primary": "Get started free",
-      "secondary": "Log in"
-    },
-    "features": {
-      "title": "Built for real work",
-      "subtitle": "The boring but important parts are already done.",
-      "items": {
-        "fast": {
-          "title": "Fast by default",
-          "text": "Code splitting, cached assets and a small bundle keep every page quick."
-        },
-        "secure": {
-          "title": "Secure from the start",
-          "text": "A strict content security policy, validated settings and safe redirects."
-        },
-        "themes": {
-          "title": "Light, dark and system",
-          "text": "Pick a theme or follow your device. No flash on load."
-        },
-        "i18n": {
-          "title": "Speaks your language",
-          "text": "English and Russian today, another language is one file away."
-        },
-        "offline": {
-          "title": "Works offline",
-          "text": "Install it like an app and keep going without a connection."
-        },
-        "accessible": {
-          "title": "Accessible to everyone",
-          "text": "Keyboard friendly, screen reader aware and checked against WCAG AA."
-        }
-      }
-    },
-    "steps": {
-      "title": "Up and running in minutes",
-      "subtitle": "Three steps from nothing to a working workspace.",
-      "items": {
-        "signup": {
-          "title": "Create an account",
-          "text": "Sign up with your email. It takes less than a minute."
-        },
-        "explore": {
-          "title": "Look around",
-          "text": "Open the dashboard, projects, team and reports."
-        },
-        "invite": {
-          "title": "Make it yours",
-          "text": "Choose your theme and language in the settings."
-        }
-      }
-    },
-    "faq": {
-      "title": "Questions and answers",
-      "items": {
-        "free": {
-          "q": "Is it free?",
-          "a": "Yes. This is a demo with sample data, nothing is charged."
-        },
-        "data": {
-          "q": "Where is my data stored?",
-          "a": "In this demo only in your browser. Nothing is sent to a server."
-        },
-        "devices": {
-          "q": "Does it work on a phone?",
-          "a": "Yes. The layout adapts to any screen and you can install it as an app."
-        },
-        "languages": {
-          "q": "Can I switch the language or theme?",
-          "a": "Use the switchers in the top bar or in the settings."
-        }
-      }
-    },
-    "cta": {
-      "title": "Ready to try it?",
-      "text": "Create an account and see the dashboard in a minute.",
-      "button": "Create an account"
-    }
+  "finishes": {
+    "whiteTile": "White tile",
+    "sandTile": "Sand tile",
+    "sageTile": "Sage tile",
+    "terracotta": "Terracotta",
+    "graphiteStone": "Graphite stone",
+    "marble": "Marble",
+    "paint": "Paint"
   }
 }

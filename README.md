@@ -2,7 +2,7 @@
 
 3D bathroom configurator demo (React, TypeScript, Three.js / WebGL). Runs locally.
 
-Status: project setup from a React starter. The configurator itself is not built yet.
+Set the room size, add fixtures and drag them (they snap to walls and to each other; wall-mounted ones move over the walls, including up and down), pick colors and finishes, orbit the view, save a picture and see a cost estimate. Place ceiling and wall lamps, switch them on and off and turn off the room light to see how they light the room. Models are built in code, prices are invented. The room is kept in the browser.
 
 ## Quick start
 
@@ -11,7 +11,7 @@ nvm install && nvm use          # Node from .nvmrc
 npm i -g pnpm                   # pnpm picks the pinned version itself
 pnpm install
 cp .env.example .env            # variables are documented inside the file
-pnpm dev                        # http://localhost:5173, any valid email + password logs in (demo, no backend)
+pnpm dev                        # http://localhost:5173
 ```
 
 ### Or in Docker (live reload)

@@ -13,9 +13,11 @@ interface IProps {
   value: string
   onChange: (value: string) => void
   hideLabel?: boolean
+  /** shown instead of the selected option; the list still opens on click */
+  short?: string
 }
 
-export const Select = ({ label, options, value, onChange, hideLabel = false }: IProps) => {
+export const Select = ({ label, options, value, onChange, hideLabel = false, short }: IProps) => {
   const id = useId()
 
   return (
@@ -27,25 +29,29 @@ export const Select = ({ label, options, value, onChange, hideLabel = false }: I
         {label}
       </label>
 
-      <select
-        id={id}
-        value={value}
-        className={styles.select__control}
-        onChange={(event) => {
-          onChange(event.target.value)
-        }}
-      >
-        {options.map((option) => {
-          return (
-            <option
-              key={option.value}
-              value={option.value}
-            >
-              {option.label}
-            </option>
-          )
-        })}
-      </select>
+      <div className={short ? styles.select__compact : styles.select__box}>
+        {short && <span aria-hidden="true">{short}</span>}
+
+        <select
+          id={id}
+          value={value}
+          className={short ? styles.select__native : styles.select__control}
+          onChange={(event) => {
+            onChange(event.target.value)
+          }}
+        >
+          {options.map((option) => {
+            return (
+              <option
+                key={option.value}
+                value={option.value}
+              >
+                {option.label}
+              </option>
+            )
+          })}
+        </select>
+      </div>
     </div>
   )
 }

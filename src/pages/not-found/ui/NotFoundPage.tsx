@@ -16,7 +16,7 @@ export const NotFoundPage = () => {
 
       <p className={styles['not-found__text']}>{t('notFound.text')}</p>
 
-      <Link to={ROUTES.dashboard}>{t('notFound.home')}</Link>
+      <Link to={ROUTES.home}>{t('notFound.home')}</Link>
     </div>
   )
 }
