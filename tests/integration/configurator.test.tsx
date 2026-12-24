@@ -66,6 +66,12 @@ describe('configurator', () => {
     expect(screen.getByRole('button', { name: 'Move up' })).toBeInTheDocument()
   })
 
+  it('shows the frame rate once it is measured', async () => {
+    await open()
+
+    expect(await screen.findByText(/^FPS: \d+$/, {}, { timeout: 2000 })).toBeInTheDocument()
+  })
+
   it('rejects room sizes outside the limits', async () => {
     const user = await open()
 

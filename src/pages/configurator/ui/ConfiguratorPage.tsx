@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/shared/ui'
 
 import styles from './ConfiguratorPage.module.scss'
+import { FpsCounter } from './FpsCounter'
 import { Panel } from './Panel'
 import { type ISceneHandle, Scene } from './Scene'
 
@@ -18,6 +19,8 @@ export const ConfiguratorPage = () => {
           handle={scene}
           label={t('configurator.view')}
         />
+
+        <FpsCounter />
 
         <div className={styles.configurator__snapshot}>
           <Button
