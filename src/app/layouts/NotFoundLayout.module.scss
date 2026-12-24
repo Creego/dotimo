@@ -1,0 +1,13 @@
+.layout {
+  @include one-screen;
+
+  display: grid;
+  grid-template-rows: auto 1fr;
+
+  &__main {
+    @include flex-center;
+
+    padding: $space-4;
+    text-align: center;
+  }
+}

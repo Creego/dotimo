@@ -1,0 +1,39 @@
+@use 'sass:map';
+@use 'functions' as *;
+
+// Breakpoints in px (unitless), used through the respond mixins
+$breakpoints: (
+  sm: 640,
+  md: 768,
+  lg: 1024,
+  xl: 1280
+);
+
+// Fonts: the web font first, then system fallbacks so text never blocks on loading
+$font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', roboto, 'Helvetica Neue', arial, sans-serif;
+$font-mono: ui-monospace, 'SF Mono', menlo, consolas, 'Liberation Mono', monospace;
+$space-1: rem(4);
+$space-2: rem(8);
+$space-3: rem(12);
+$space-4: rem(16);
+$space-5: rem(24);
+$space-6: rem(32);
+$space-7: rem(48);
+$space-8: rem(64);
+$radius-sm: rem(6);
+$radius-md: rem(10);
+$radius-lg: rem(16);
+$radius-full: rem(9999);
+$header-height: rem(64);
+$container-width: rem(1200);
+$transition-fast: 0.15s ease;
+$transition-base: 0.25s ease;
+$z-index: (
+  header: 100,
+  dropdown: 200,
+  modal: 300
+);
+
+@function z($layer) {
+  @return map.get($z-index, $layer);
+}

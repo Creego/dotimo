@@ -1,0 +1,6 @@
+.card {
+  @include surface;
+
+  padding: $space-5;
+  box-shadow: 0 rem(1) rem(3) var(--color-shadow);
+}

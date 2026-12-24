@@ -1,0 +1,13 @@
+{
+  // Start the dev server first (`pnpm dev` or `docker compose up`), then run this to debug in Chrome with breakpoints in .ts and .tsx
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Chrome: localhost:5173",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}"
+    }
+  ]
+}

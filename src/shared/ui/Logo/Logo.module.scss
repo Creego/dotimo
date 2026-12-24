@@ -1,0 +1,20 @@
+.logo {
+  @include focus-ring;
+
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  color: var(--color-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  &__mark {
+    width: rem(28);
+    height: rem(28);
+  }
+
+  &__text {
+    color: var(--color-text);
+  }
+}

@@ -1,0 +1,11 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $space-4 $space-5;
+
+  &__tools {
+    display: flex;
+    gap: $space-2;
+  }
+}

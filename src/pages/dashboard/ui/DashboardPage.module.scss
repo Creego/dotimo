@@ -1,0 +1,71 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+
+  &__subtitle {
+    margin-top: calc(-1 * #{$space-3});
+    color: var(--color-text-muted);
+  }
+
+  &__stats {
+    display: grid;
+    gap: $space-4;
+    grid-template-columns: 1fr;
+
+    @include respond(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond(lg) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  &__activity {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    margin-top: $space-4;
+    list-style: none;
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: $space-2;
+      padding-bottom: $space-3;
+      border-bottom: rem(1) solid var(--color-border);
+    }
+
+    time {
+      color: var(--color-text-muted);
+      font-size: 0.875rem;
+    }
+  }
+}
+
+.stat {
+  &__label {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+
+  &__value {
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+
+  &__change {
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    &--up {
+      color: var(--color-success);
+    }
+
+    &--down {
+      color: var(--color-danger);
+    }
+  }
+}

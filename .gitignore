@@ -1,0 +1,45 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+*.tsbuildinfo
+
+# Tests
+coverage
+playwright-report
+test-results
+
+# Tooling output
+stats
+dev-dist
+
+# Local environment (copy .env.example). .env.local and .env.*.local are covered by *.local
+.env
+
+# Local tooling, not part of the public repo
+.claude/
+CLAUDE.md
+skills-lock.json

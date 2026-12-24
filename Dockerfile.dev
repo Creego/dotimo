@@ -1,0 +1,6 @@
+# Dev image: Node + pnpm only. Source is bind-mounted by docker-compose.yml, dependencies live in a named volume.
+FROM node:26.13.0-slim
+RUN npm i -g pnpm
+WORKDIR /app
+EXPOSE 5173
+CMD ["sh", "-c", "pnpm install --frozen-lockfile && pnpm dev"]

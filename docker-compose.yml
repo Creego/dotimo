@@ -1,0 +1,17 @@
+# Dev server in Docker with live reload: `docker compose up`, then open http://localhost:5173
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - '5173:5173'
+    volumes:
+      - .:/app
+      # Linux binaries (esbuild, sass watcher) must not mix with the macOS ones on the host
+      - node_modules:/app/node_modules
+    environment:
+      # Fallback if file changes are not picked up: set to true (polling is slower, uses more CPU)
+      CHOKIDAR_USEPOLLING: 'false'
+volumes:
+  node_modules:

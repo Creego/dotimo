@@ -1,0 +1,4 @@
+// Everything components may use. Injected into every SCSS file by vite.config.ts (additionalData).
+@forward 'functions';
+@forward 'variables';
+@forward 'mixins';

@@ -1,0 +1,6 @@
+# pnpm settings (pnpm 10+ keeps them here). Not a monorepo.
+# Supply chain: only allowBuilds packages may run install scripts; releases younger than one day cannot be installed.
+minimumReleaseAge: 1440
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true

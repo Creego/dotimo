@@ -1,0 +1,90 @@
+@use '@/shared/styles/themes' as *;
+
+// Color modes: data-theme is set by VueUse (features/theme-switch) and by the inline script in index.html.
+// Without JS the system preference is used.
+:root {
+  @include theme-vars(light);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include theme-vars(dark);
+  }
+}
+
+[data-theme='light'] {
+  @include theme-vars(light);
+}
+
+[data-theme='dark'] {
+  @include theme-vars(dark);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-padding-top: $header-height; // anchors stop below the sticky header
+  font-size: 100%; // 1rem = browser setting, never hard-code px for font sizes
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: $font-sans;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizelegibility;
+  transition:
+    background-color $transition-base,
+    color $transition-base;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+code,
+pre {
+  font-family: $font-mono;
+}
+
+#app {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

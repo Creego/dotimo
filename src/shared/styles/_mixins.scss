@@ -1,0 +1,66 @@
+@use 'sass:map';
+@use 'functions' as *;
+@use 'variables' as *;
+
+// Mobile first: styles apply from this breakpoint up
+@mixin respond($bp) {
+  @media (width >= rem(map.get($breakpoints, $bp))) {
+    @content;
+  }
+}
+
+// Styles apply below this breakpoint
+@mixin respond-down($bp) {
+  @media (width <= rem(map.get($breakpoints, $bp) - 1)) {
+    @content;
+  }
+}
+
+// Desktop: exactly one screen high, no page scroll. Phones keep normal scrolling.
+@mixin one-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  @include respond(lg) {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: rem(1);
+  height: rem(1);
+  margin: rem(-1);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: rem(2) solid var(--color-focus);
+    outline-offset: rem(2);
+  }
+}
+
+@mixin surface {
+  background: var(--color-surface);
+  border: rem(1) solid var(--color-border);
+  border-radius: $radius-lg;
+}
