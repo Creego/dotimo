@@ -1,22 +1,12 @@
-import { SESSION_KEY, userReducer } from '@/entities/user'
+import { roomReducer, saveRoom } from '@/entities/room'
 
 import { configureStore } from '@reduxjs/toolkit'
 
-export const store = configureStore({ reducer: { user: userReducer } })
+export const store = configureStore({ reducer: { room: roomReducer } })
 
 export type RootState = ReturnType<typeof store.getState>
 
-// Keeps the demo session in localStorage
+// Keeps the room in localStorage
 store.subscribe(() => {
-  const { user } = store.getState().user
-
-  try {
-    if (user) {
-      localStorage.setItem(SESSION_KEY, JSON.stringify(user))
-    } else {
-      localStorage.removeItem(SESSION_KEY)
-    }
-  } catch {
-    // not persisted, the session lasts until the tab is closed
-  }
+  saveRoom(store.getState().room)
 })

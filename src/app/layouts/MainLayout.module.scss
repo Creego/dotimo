@@ -1,79 +1,18 @@
 .layout {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
   min-height: 100dvh;
 
-  &__header {
-    position: sticky;
-    top: 0;
-    z-index: z(header);
-    background: var(--color-surface);
-    border-bottom: rem(1) solid var(--color-border);
+  // desktop: one screen, only the side panel scrolls
+  @include respond(lg) {
+    height: 100dvh;
+    overflow: hidden;
   }
+}
 
-  &__bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: $space-3;
-    width: 100%;
-    max-width: $container-width;
-    min-height: $header-height;
-    margin: 0 auto;
-    padding: $space-2 $space-5;
-  }
-
-  &__nav {
-    display: none;
-    order: 3;
-    width: 100%;
-
-    &--open {
-      display: block;
-    }
-
-    @include respond(md) {
-      display: block;
-      order: 0;
-      width: auto;
-    }
-  }
-
-  &__actions {
-    display: flex;
-    align-items: center;
-    gap: $space-2;
-  }
-
-  &__burger {
-    @include flex-center;
-    @include focus-ring;
-
-    width: rem(40);
-    height: rem(40);
-    background: transparent;
-    border: rem(1) solid var(--color-border);
-    border-radius: $radius-md;
-    font-size: 1.25rem;
-    cursor: pointer;
-
-    @include respond(md) {
-      display: none;
-    }
-  }
-
-  &__burger-icon {
-    width: rem(20);
-    height: rem(20);
-  }
-
-  &__main {
-    flex: 1;
-    width: 100%;
-    max-width: $container-width;
-    margin: 0 auto;
-    padding: $space-6 $space-5;
-  }
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
 }

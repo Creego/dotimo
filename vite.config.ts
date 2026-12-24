@@ -99,7 +99,6 @@ export default defineConfig(({ mode }) => {
       sourcemap: uploadSourceMaps ? 'hidden' : false
     },
     clearScreen: true,
-    logLevel: 'warn',
     css: {
       devSourcemap: true,
       preprocessorOptions: {

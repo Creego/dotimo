@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { store } from '@/app/state/store'
 
-import { logout } from '@/entities/user'
+import { roomActions } from '@/entities/room'
 import { setColorMode } from '@/features/theme-switch'
 
 import { cleanup } from '@testing-library/react'
@@ -16,7 +16,7 @@ beforeEach(() => {
   }
 
   localStorage.clear()
-  store.dispatch(logout())
+  store.dispatch(roomActions.reset())
   setColorMode('auto')
   setLocale('en')
 })

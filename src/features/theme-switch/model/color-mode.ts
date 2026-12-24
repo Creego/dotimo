@@ -1,5 +1,3 @@
-import { useSyncExternalStore } from 'react'
-
 export const COLOR_MODES = ['auto', 'light', 'dark'] as const
 export type ColorMode = (typeof COLOR_MODES)[number]
 
@@ -23,17 +21,7 @@ const apply = (mode: ColorMode) => {
   document.documentElement.setAttribute('data-theme', mode === 'auto' ? (dark ? 'dark' : 'light') : mode)
 }
 
-// A tiny external store: every ThemeSwitch on the page shows the same mode.
-const listeners = new Set<() => void>()
 let current = read()
-
-const subscribe = (listener: () => void) => {
-  listeners.add(listener)
-
-  return () => {
-    listeners.delete(listener)
-  }
-}
 
 export const setColorMode = (mode: ColorMode) => {
   current = mode
@@ -45,9 +33,6 @@ export const setColorMode = (mode: ColorMode) => {
   }
 
   apply(mode)
-  listeners.forEach((listener) => {
-    listener()
-  })
 }
 
 apply(current)
@@ -56,12 +41,3 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () 
     apply('auto')
   }
 })
-
-export const useColorMode = () => {
-  return [
-    useSyncExternalStore(subscribe, () => {
-      return current
-    }),
-    setColorMode
-  ] as const
-}

@@ -1,0 +1,91 @@
+.configurator {
+  display: grid;
+  grid-template-rows: 60vh auto;
+
+  @include respond(lg) {
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) rem(380);
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  &__view {
+    position: relative;
+    min-height: 0;
+    touch-action: none;
+  }
+
+  &__snapshot {
+    position: absolute;
+    right: $space-4;
+    bottom: $space-4;
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: $space-5;
+    padding: $space-4;
+    overflow-y: auto;
+    background: var(--color-surface);
+
+    h1 {
+      font-size: 1.25rem;
+    }
+
+    h2 {
+      margin-bottom: $space-2;
+      font-size: 1rem;
+    }
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: $space-2;
+    margin-bottom: $space-2;
+    list-style: none;
+
+    > div {
+      flex: 1 1 rem(90);
+    }
+  }
+
+  &__estimate {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+
+    th,
+    td {
+      padding: $space-1 0;
+      border-bottom: rem(1) solid var(--color-border);
+      font-weight: 400;
+      text-align: left;
+    }
+
+    td {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    tfoot th,
+    tfoot td {
+      font-weight: 700;
+    }
+  }
+
+  &__error {
+    color: var(--color-danger);
+  }
+
+  &__hint {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+
+  &__hidden {
+    @include visually-hidden;
+  }
+}

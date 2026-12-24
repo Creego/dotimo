@@ -6,6 +6,11 @@ export const test = base.extend({
   page: async ({ page }, use) => {
     const problems: string[] = []
 
+    // the specs use English labels; the app starts in Russian
+    await page.addInitScript(() => {
+      localStorage.setItem('locale', 'en')
+    })
+
     page.on('console', (message) => {
       if (message.type() === 'error') {
         problems.push(message.text())

@@ -18,20 +18,15 @@ const readSaved = (): string | null => {
   try {
     return localStorage.getItem(STORAGE_KEY)
   } catch {
-    return null // storage can be blocked (private mode): fall back to the browser language
+    return null // storage can be blocked (private mode): fall back to the default language
   }
 }
 
-// Persisted choice wins over the browser language
+// Russian unless the visitor has chosen another language
 const detectLocale = (): Locale => {
   const saved = readSaved()
-  const browser = navigator.language.slice(0, 2)
 
-  if (isLocale(saved)) {
-    return saved
-  }
-
-  return isLocale(browser) ? browser : 'en'
+  return isLocale(saved) ? saved : 'ru'
 }
 
 void i18n.use(initReactI18next).init({

@@ -20,6 +20,7 @@ export const LanguageSwitch = () => {
       options={options}
       value={locale}
       hideLabel
+      short={locale.toUpperCase()}
       onChange={(value) => {
         setLocale(value as Locale)
       }}
